@@ -25,6 +25,8 @@ document.addEventListener("DOMContentLoaded", function() {
 // Smooth Anchor Scrolling
 $(document).on("click", 'a[href^="#"]', function(event) {
   event.preventDefault();
+  // Close the mobile menu once a link in it is tapped.
+  $(".navbar-burger, .navbar-menu").removeClass("is-active");
   $("html, body").animate(
     {
       scrollTop: $($.attr(this, "href")).offset().top
@@ -39,10 +41,12 @@ window.onscroll = function() {
 };
 
 function scrollFunction() {
+  var toTop = document.getElementById("toTop");
+  if (!toTop) return;
   if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-    document.getElementById("toTop").style.display = "block";
+    toTop.style.display = "block";
   } else {
-    document.getElementById("toTop").style.display = "none";
+    toTop.style.display = "none";
   }
 }
 
@@ -55,3 +59,9 @@ $(window).on("load", function() {
   var Body = $("body");
   Body.addClass("preloader-site");
 });
+// Past-year guide navigation lives in guide-nav.js; load it on guide pages.
+if (/guide\d{4}(\.html)?\/?$/.test(window.location.pathname)) {
+  var guideNav = document.createElement("script");
+  guideNav.src = "js/guide-nav.js";
+  document.body.appendChild(guideNav);
+}

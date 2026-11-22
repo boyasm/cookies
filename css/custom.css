@@ -1,18 +1,32 @@
 @media screen and (max-width: 769px) {
 	.hero {
-		background-image: url("../media/header.jpeg");
-		background: white;
-		background-attachment: fixed;
-		background-size: cover;
+		/* The desktop header puts Hazel on the left with room for the title on the
+		   right. On narrow screens the title is centred, so show a dog-only crop
+		   below the title instead. */
+		background: white url("../media/header-mobile.jpeg") no-repeat center bottom;
+		background-size: auto 260px;
+		background-attachment: scroll;
 		color: white;
 		box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
 		font-family: 'Poppins', sans-serif;
 	  }
 
+	.hero .hero-body {
+		padding-bottom: 270px;
+	}
+
 	#header-text{
 		margin-left: 0% !important;
 	}
   }
+
+/* Between 600px and 769px the white menu bar shows at the bottom of the
+   header, so lift the dog above it. */
+@media screen and (min-width: 600px) and (max-width: 769px) {
+	.hero {
+		background-position: center calc(100% - 50px);
+	}
+}
 
   .footer a {
     padding: 0 0 0 0;
@@ -28,4 +42,46 @@
   .button.non-interactive {
     pointer-events: none;  /* Imitate the behavior of is-static class */
     box-shadow: none;  /* Optional, it might be useful in cases where the button is in a container with a box-shadow */
+}
+/* Mobile menu: drop down over the header instead of pushing it down,
+   styled like the desktop menu bar. */
+.hero .navbar.is-hidden-desktop {
+	position: relative;
+	z-index: 30;
+}
+
+.hero .navbar.is-hidden-desktop #mobile-nav.is-active {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	padding: 8px 0;
+	background: white;
+	box-shadow: 0 8px 16px rgba(10, 10, 10, 0.15);
+}
+
+.hero .navbar.is-hidden-desktop #mobile-nav .navbar-item {
+	padding-top: 0;
+	padding-bottom: 0;
+	text-align: center;
+	font-weight: 600;
+	text-transform: lowercase;
+	letter-spacing: 1px;
+	color: #951F15;
+}
+
+.hero .navbar.is-hidden-desktop #mobile-nav a.navbar-item {
+	padding: 10px 16px;
+}
+
+.hero .navbar.is-hidden-desktop #mobile-nav a.navbar-item:hover {
+	background: #f7f0ef;
+}
+
+/* From 600px up the menu bar under the header is visible, so the
+   hamburger would just be a second copy of the same links. */
+@media screen and (min-width: 600px) {
+	.hero .navbar.is-hidden-desktop {
+		display: none !important;
+	}
 }
