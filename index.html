@@ -9,6 +9,118 @@
     <link rel="stylesheet" href="https://unpkg.com/bulma@0.9.0/css/bulma.min.css" />
     <link rel="stylesheet" type="text/css" href="css/showcase.css" />
     <link rel="stylesheet" href="css/custom.css" />
+    <style>
+      .confections-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5rem;
+      }
+      .confection-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 2.5rem;
+      }
+      .confection-copy {
+        min-width: 0;
+        padding: 1rem 0;
+      }
+      .confection-title {
+        margin-bottom: 1.25rem;
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+      .confection-description {
+        line-height: 1.6;
+      }
+      .confection-allergens {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem;
+      }
+      .confection-allergens .button {
+        margin: 0;
+      }
+      .confection-image-column {
+        min-width: 0;
+      }
+      .confection-photo {
+        display: block;
+        width: 100%;
+      }
+      .confection-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      @media screen and (max-width: 768px) {
+        .confection-card {
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+        }
+        .confection-image-column {
+          grid-row: 1;
+        }
+        .confections-list {
+          gap: 2.75rem;
+        }
+      }
+      .confection-photo {
+        position: relative;
+      }
+      .confection-photo img {
+        display: block;
+      }
+      .history-stamp {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 6.1rem;
+        height: 6.1rem;
+        padding: 0.5rem;
+        border: 3px double currentColor;
+        border-radius: 50%;
+        background: rgba(246, 235, 211, 0.94);
+        color: #765333;
+        text-align: center;
+        text-transform: uppercase;
+        line-height: 1.1;
+        transform: rotate(-9deg);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+        font-family: Georgia, serif;
+      }
+      .history-stamp .stamp-caption {
+        font-size: 0.52rem;
+        letter-spacing: 0.08em;
+      }
+      .history-stamp .stamp-year {
+        margin: 0.18rem 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      .history-stamp.is-new {
+        background: rgba(232, 234, 219, 0.95);
+        color: #536044;
+        border-style: solid;
+      }
+      @media screen and (max-width: 768px) {
+        .history-stamp {
+          top: 0.65rem;
+          left: 0.65rem;
+          width: 5.2rem;
+          height: 5.2rem;
+        }
+        .history-stamp .stamp-year {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
     <script src="https://kit.fontawesome.com/2828f7885a.js" integrity="sha384-WAsFbnLEQcpCk8lM1UTWesAf5rGTCvb2Y+8LvyjAAcxK1c3s5c0L+SYOgxvc6PWG" crossorigin="anonymous"></script>
     <link rel="icon" type="image/png" href="media/favicon.ico" />
   </head>
@@ -54,7 +166,7 @@
           <div id="header-text" class="container has-text-centered" style="margin-left: 33%;">
             <!-- <h1 class="subtitle">Happy Holidays! I'm</h1> -->
             <h2 class="title">Hazel's Confections</h2>
-            <h1 class="subtitle">Happy Holidays &#10054; 2025</h1>
+            <h1 class="subtitle">Happy Holidays &#10054; 2026</h1>
             <!-- can use profession class if you want to make it caps -->
           </div>
         </div>
@@ -97,33 +209,102 @@
         <div class="container">
           <div class="column is-12 about-me">
             <h1 class="title has-text-centered section-title">The Confections</h1>
-            <h2 class="subtitle has-text-centered">2025 has been a year for the history books, both good and bad. But nothing will stop a holiday baked good&mdash;not even our 17-day trip to Türkiye, Germany, and Austria in early December during the prime cookie baking time period. So alas no cookies this year, but we're sending something else inspired by that trip that is hopefully equally as delicious.</h2>
+            <h2 class="subtitle has-text-centered">
+              2025 has been a year for the history books, both good and bad. But nothing will stop a holiday baked good&mdash;not even our 17-day trip to Türkiye, Germany, and Austria in early December during the prime cookie baking time period. So alas no cookies this year, but we're sending something else inspired by that trip that is hopefully equally as delicious.
+            </h2>
             <br />
           </div>
-          <div class="columns is-multiline">
-
-            <!-- FIRST ITEM -->
-            <div class="column is-6 has-vertically-aligned-content" data-aos="fade-right">
-              <p class="is-larger">
-                <strong>Stollen</strong>
-              </p>
-              <br />
-              <p> What we've eliminated this year in variety, we've made up for in size. You're all getting a stollen&mdash;and while Matt's loaf shaping skills could use some work&mdash;these should taste like the holiday season in bread. Studded with candied peel, raisins, and almonds, most of the stollen loaves also have marzipan hiding within. Due to the aforementioned trip to Europe, those of you who are receiving the stollen by mail may get it after the holidays, but do not worry. Stollen gets better with age, and this loaf should easily last 2-3 weeks.</p>
-              <br />
-              <div class="is-divider"></div>
-              <div class="has-text-centered">
-                <button class="button is-small is-static">Gluten</button>
-                <button class="button is-small is-static">Eggs</button>
-                <button class="button is-small is-static">Dairy</button>
-                <button class="button is-small is-static">Nuts</button>
-                <button class="button is-small is-static">Alcohol</button>
-              </div>
-            </div>
-            <div class="column is-6 right-image " data-aos="fade-left">
-              <img class="is-rounded" src="media/2025/IMG_1294.jpeg" alt="" />
-            </div>
-
+          <div class="confections-list" id="confections-list">
+            <!-- Recipe cards are generated from the recipe data below to keep the markup consistent. -->
           </div>
+          <script>
+            const confections = [
+              {
+                name: "Cardamom Orange Shortbread",
+                description: "Courtesy of Shannon's research, Matt and Shannon have famously spent a bit of time in London &mdash; including this past Summer. Hazel has delivered shortbread before, but never scented or spiced, and we experimented this year attempting to replicate the feel of a shortbread finger that is easily dipped in a cuppa. The taste is right, though the finger is a little stubby....",
+                allergens: ["Gluten", "Eggs", "Dairy"],
+                image: "media/2025/IMG_1294.jpeg",
+                imageAlt: "Cardamom orange shortbread",
+                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
+                isNew: true
+              },
+              {
+                name: "Hazelnut Crisp Truffle",
+                description: "Back in 2019, Matt took a baking class in Cambridge, Massachusetts. Every Tuesday he would come home with boxes of truffles, croissants, and once a full cake &mdash; but this truffle was (and still is) Shannon's favorite. Each is rolled in feuilletine, which is a French baking ingredient that is essentially sugary crepes cooked until crispy and crumbled.",
+                allergens: ["Gluten", "Dairy", "Alcohol", "Tree Nuts"],
+                image: "media/2023/hazelnuttruffle.jpg",
+                imageAlt: "Hazelnut crisp truffle",
+                stamp: ["Hazel’s favorite", "2023", "Last delivered"]
+              },
+              {
+                name: "Ginger Molasses Cookie",
+                description: "If you've received boxes from Hazel in the past, you've received five different gingerbreads over the years. This year, we're repeating the ginger molasses cookie from Flour Bakery + Cafe in Boston. We think they may be our favorite hands down! Possibly controversial statement, but a chewy gingerbread is where it's at.",
+                allergens: ["Gluten", "Eggs", "Dairy"],
+                image: "media/2023/gingerbread-flour.jpg",
+                imageAlt: "Ginger molasses cookie",
+                stamp: ["Cookie classic", "2023", "Last delivered"]
+              },
+              {
+                name: "μελομακάρονα (Melomakarona)",
+                description: "Matt is half Greek and his γιαγιά (grandmother) was famously a cookie wizard (though Matt still maintains that the butter does not, in fact, need to be beaten for an hour, as her recipe says, and that the hour is a holdover from the days before electric mixers). Hazel delivered one of her recipes back in the inaugural year in 2020 and a second one in 2024. While I wish we could report this recipe is another one of hers, passed down from the island through the generations, this cookie is distinctly not part of Matt's family's food tradition. However, it's Greek and served at Christmas, so it feels appropriate. Melomakarona, sometimes called finikia, are olive oil–based cookies scented with orange, holiday spices, and a hit of brandy, later dipped in a honey syrup and topped with walnuts. The name is thought to come from <em>makaria</em>, a bread served at funeral meals in ancient Greece.",
+                allergens: ["Gluten", "Alcohol", "Tree Nuts"],
+                image: "media/2023/gingerbread-flour.jpg",
+                imageAlt: "Melomakarona",
+                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
+                isNew: true
+              },
+              {
+                name: "Date and Almond Wafers",
+                description: "When assembling her cookie assortment, Hazel tries to hit all the notes that Melissa Clark wrote about in her 2020 <em>New York Times</em> article, <a href='https://www.nytimes.com/2020/12/01/dining/holiday-cookie-box.html?unlocked_article_code=1.YlE.1NCD.07uN2JRbVGbz&smid=url-share' target='_blank'>How to Make the Perfect Cookie Box</a>. This cookie fulfills the crunchy note, often filled in the past by some type of biscotti. The recipe is Yotam Ottolenghi and Helen Goh's from <em>Sweet</em>, though Matt substituted dates for the dried sour cherries (and almonds for the pistachios) because, quite honestly, he went a little date happy the last time he was in Qatar and brought back more dates than anyone can eat.",
+                allergens: ["Gluten", "Dairy", "Tree Nuts"],
+                image: "media/2023/gingerbread-flour.jpg",
+                imageAlt: "date and almond wafer",
+                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
+                isNew: true
+              },
+              {
+                name: "Zimtsterne",
+                description: "Last year some of you might remember that Hazel delivered stollen instead of cookies, and that was because we had just gotten back from a trip to Germany, Austria, and Türkiye. This year, we're bringing a little German and Austrian Christkindlmarkt flavor to the box with the traditional Zimtsterne, or cinnamon stars. These were at every Christmas market and bakery we visited last year, and for good reason. Made of a ground almond base and topped with meringue, they encapsulate a holiday cookie.",
+                allergens: ["Eggs", "Tree Nuts"],
+                image: "media/2023/gingerbread-flour.jpg",
+                imageAlt: "cinnamon star cookie",
+                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
+                isNew: true
+              },
+              {
+                name: "Blackcurrant Linzer Cookies",
+                description: "In all honesty, there's no good story for these. As you already know, last year at this time we were in Germany and Austria, and yes, this is a traditional Austrian recipe: the cookies are a sandwich version of the Linzer torte, named for the city of Linz, and in German they're called <em>Linzer Augen</em>, or &ldquo;Linzer eyes,&rdquo; for the jam peeking through the cutout. No, we did not have any there. And then blackcurrant jam is very British (which has a <a href='https://www.currantc.com/blogs/currant-blogs/the-surprising-history-of-black-currants-in-america-and-why-they-re-trending-in-wellness-circles-now?srsltid=AY6E960pRfTD5Qq1Q5S0PE5ehDWVu982LaGJT6ujU1lZg4CoGQOj7WqX' target='_blank'>fascinating history in the United States</a> involving a federal ban in the early 1900s that has led to 100+ years of country-wide unfamiliarity with them; the federal ban was lifted in 1966, but New York didn't lift its state ban until 2003). So, just enjoy the cookies?",
+                allergens: ["Gluten", "Dairy", "Eggs"],
+                image: "media/2023/gingerbread-flour.jpg",
+                imageAlt: "blackcurrant linzer cookie",
+                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
+                isNew: true
+              }
+            ];
+
+            document.getElementById("confections-list").innerHTML = confections.map((item, index) => `
+              <article class="confection-card">
+                <div class="confection-copy" data-aos="fade-right">
+                  <h3 class="confection-title">${item.name}</h3>
+                  ${item.description ? `<p class="confection-description">${item.description}</p>` : ""}
+                  <div class="is-divider"></div>
+                  <div class="confection-allergens" aria-label="Allergens">
+                    ${item.allergens.map(tag => `<span class="button is-small is-static">${tag}</span>`).join("")}
+                  </div>
+                </div>
+                <div class="confection-image-column" data-aos="fade-left">
+                  <div class="confection-photo">
+                    <div class="history-stamp ${item.isNew ? "is-new" : ""}">
+                      <span class="stamp-caption">${item.stamp[0]}</span>
+                      <span class="stamp-year">${item.stamp[1]}</span>
+                      <span class="stamp-caption">${item.stamp[2]}</span>
+                    </div>
+                    <img class="is-rounded" src="${item.image}" alt="${item.imageAlt}" loading="lazy" />
+                  </div>
+                </div>
+              </article>
+            `).join("");
+          </script>
         </div>
       </div>
       <!-- End About Me Content -->
@@ -273,7 +454,7 @@
       <!-- End Main Content -->
       <!-- Begin Footer -->
       <div class="footer">
-        <p class="white"> &copy; 2020-2025 Hazel Boyas-Draucker. Based on <a href="http://opensource.org/licenses/mit-license.php">MIT</a>-licensed source code by <a href="http://jgthms.com">Jeremy Thomas</a>. </p>
+        <p class="white"> &copy; 2020-2026 Hazel Boyas-Draucker. Based on <a href="http://opensource.org/licenses/mit-license.php">MIT</a>-licensed source code by <a href="http://jgthms.com">Jeremy Thomas</a>. </p>
       </div>
       <!-- End Footer -->
       <!-- Scripts -->
