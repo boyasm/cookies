@@ -1,11 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hazel's Confections</title>
-    <!-- Bulma Version 0.9.0-->
     <link rel="stylesheet" href="https://unpkg.com/bulma@0.9.0/css/bulma.min.css" />
     <link rel="stylesheet" type="text/css" href="css/showcase.css" />
     <link rel="stylesheet" href="css/custom.css" />
@@ -33,26 +32,162 @@
       .confection-description {
         line-height: 1.6;
       }
-      .confection-allergens {
+      .confection-tags {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 0.4rem;
+        align-items: center;
+        gap: 0.55rem;
+        margin-top: 1.25rem;
       }
-      .confection-allergens .button {
+      .confection-tags .tag {
         margin: 0;
+      }
+      .contains-tag {
+        background: #f7f2ed;
+        color: #795b4b;
+        border: 1px solid #d8c8b8;
+        border-radius: 3px;
+        padding: 0.45rem 0.7rem;
+        height: auto;
+        font-family: inherit;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .diet-tag {
+        background: #e7eee0;
+        color: #435a3d;
+        border: 1px solid #8da17f;
+        border-radius: 999px;
+        padding: 0.45rem 0.85rem;
+        height: auto;
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
       .confection-image-column {
         min-width: 0;
       }
       .confection-photo {
+        position: relative;
         display: block;
         width: 100%;
+        overflow: hidden;
+        border-radius: 11px;
+        box-shadow: 0 5px 20px rgba(14, 25, 80, 0.3);
       }
       .confection-photo img {
         display: block;
         width: 100%;
         height: auto;
+        border-radius: 11px;
+      }
+
+      /* Hazel's pawprint, built into the page so it shows without a separate image file */
+      :root {
+        --paw-mask: url("data:image/png;base64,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");
+      }
+
+      /* History stamp: perforated postage stamp, double frame, stars, rotation, Hazel's pawprint */
+      .history-stamp {
+        --stamp-paper: #f6ebd3;
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        z-index: 2;
+        width: 6.6rem;
+        height: 7.6rem;
+        padding: 5px;
+        color: #765333;
+        background: radial-gradient(circle, transparent 2.4px, var(--stamp-paper) 2.8px) -4px -4px / 8px 8px;
+        font-family: inherit;
+        transform: rotate(-6deg);
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+      }
+      .history-stamp .stamp-inner {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 0.85rem 0.3rem 0.3rem;
+        border: 1.5px solid currentColor;
+        outline: 1px solid currentColor;
+        outline-offset: -4px;
+        background: var(--stamp-paper);
+        text-align: center;
+        line-height: 1.05;
+      }
+      .history-stamp .stamp-brand {
+        margin: 0 0 0.15rem;
+        font-family: var(--header-font, inherit);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+      .history-stamp .stamp-year {
+        margin: 0.05rem 0;
+        font-size: 1.65rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .history-stamp .stamp-status {
+        margin: 0.1rem 0;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .history-stamp .stamp-paw {
+        position: absolute;
+        top: 0.15rem;
+        right: 0.15rem;
+        width: 1rem;
+        height: 1rem;
+        background: currentColor;
+        opacity: 0.75;
+        transform: rotate(16deg);
+        -webkit-mask: var(--paw-mask) center / contain no-repeat;
+        mask: var(--paw-mask) center / contain no-repeat;
+        pointer-events: none;
+      }
+      .history-stamp:not(.is-new) .stamp-status {
+        font-size: 0.68rem;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+      .history-stamp.is-new {
+        --stamp-paper: #e8eadb;
+        color: #536044;
+      }
+      .history-stamp.is-new .stamp-brand {
+        font-size: 1rem;
+      }
+      .history-stamp.is-new .stamp-year {
+        font-size: 1.6rem;
+      }
+      /* Hazel's pawprint, colored with the surrounding text color so it matches each section */
+      .paw-icon,
+      .paw-sign {
+        display: inline-block;
+        background: currentColor;
+        -webkit-mask: var(--paw-mask) center / contain no-repeat;
+        mask: var(--paw-mask) center / contain no-repeat;
+      }
+      .paw-icon {
+        width: 3em;
+        height: 3em;
+        font-size: 1rem;
+      }
+      .paw-sign {
+        width: 1.1em;
+        height: 1.1em;
+        margin-left: 0.35em;
+        vertical-align: -0.15em;
+        transform: rotate(-12deg);
+        opacity: 0.85;
       }
       @media screen and (max-width: 768px) {
         .confection-card {
@@ -66,72 +201,14 @@
           gap: 2.75rem;
         }
       }
-      .confection-photo {
-        position: relative;
-      }
-      .confection-photo img {
-        display: block;
-      }
-      .history-stamp {
-        position: absolute;
-        top: 1rem;
-        left: 1rem;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 6.1rem;
-        height: 6.1rem;
-        padding: 0.5rem;
-        border: 3px double currentColor;
-        border-radius: 50%;
-        background: rgba(246, 235, 211, 0.94);
-        color: #765333;
-        text-align: center;
-        text-transform: uppercase;
-        line-height: 1.1;
-        transform: rotate(-9deg);
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
-        font-family: Georgia, serif;
-      }
-      .history-stamp .stamp-caption {
-        font-size: 0.52rem;
-        letter-spacing: 0.08em;
-      }
-      .history-stamp .stamp-year {
-        margin: 0.18rem 0;
-        font-size: 1.05rem;
-        font-weight: 700;
-      }
-      .history-stamp.is-new {
-        background: rgba(232, 234, 219, 0.95);
-        color: #536044;
-        border-style: solid;
-      }
-      @media screen and (max-width: 768px) {
-        .history-stamp {
-          top: 0.65rem;
-          left: 0.65rem;
-          width: 5.2rem;
-          height: 5.2rem;
-        }
-        .history-stamp .stamp-year {
-          font-size: 0.9rem;
-        }
-      }
     </style>
-    <script src="https://kit.fontawesome.com/2828f7885a.js" integrity="sha384-WAsFbnLEQcpCk8lM1UTWesAf5rGTCvb2Y+8LvyjAAcxK1c3s5c0L+SYOgxvc6PWG" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/2828f7885a.js" crossorigin="anonymous"></script>
     <link rel="icon" type="image/png" href="media/favicon.ico" />
   </head>
   <body>
-    <!-- Begin Header -->
     <div class="header-wrapper" id="home">
-      <!-- Begin Hero -->
       <section class="hero is-large">
-        <!-- Begin Mobile Nav -->
         <nav class="navbar is-transparent is-hidden-desktop">
-          <!-- Begin Burger Menu -->
           <div class="navbar-brand">
             <div class="navbar-burger burger" data-target="mobile-nav">
               <span></span>
@@ -139,176 +216,176 @@
               <span></span>
             </div>
           </div>
-          <!-- End Burger Menu -->
           <div id="mobile-nav" class="navbar-menu">
             <div class="navbar-end">
-              <div class="navbar-item">
-                <a class="navbar-item" href="#home"> Home </a>
-              </div>
-              <div class="navbar-item">
-                <a class="navbar-item" href="#about-me"> The Confections </a>
-              </div>
-              <div class="navbar-item">
-                <a class="navbar-item" href="#fun-facts"> Fun Facts </a>
-              </div>
-              <div class="navbar-item">
-                <a class="navbar-item" href="#past-years"> Past Years </a>
-              </div>
-              <div class="navbar-item">
-                <a class="navbar-item" href="#contact"> Contact </a>
-              </div>
+              <div class="navbar-item"><a class="navbar-item" href="#home">Home</a></div>
+              <div class="navbar-item"><a class="navbar-item" href="#about-me">The Confections</a></div>
+              <div class="navbar-item"><a class="navbar-item" href="#fun-facts">Fun Facts</a></div>
+              <div class="navbar-item"><a class="navbar-item" href="#past-years">Past Years</a></div>
+              <div class="navbar-item"><a class="navbar-item" href="#contact">Contact</a></div>
             </div>
           </div>
         </nav>
-        <!-- End Mobile Nav -->
-        <!-- Begin Hero Content-->
         <div class="hero-body">
-          <div id="header-text" class="container has-text-centered" style="margin-left: 33%;">
-            <!-- <h1 class="subtitle">Happy Holidays! I'm</h1> -->
+          <div id="header-text" class="container has-text-centered" style="margin-left: 33%">
             <h2 class="title">Hazel's Confections</h2>
             <h1 class="subtitle">Happy Holidays &#10054; 2026</h1>
-            <!-- can use profession class if you want to make it caps -->
           </div>
         </div>
-        <!-- End Hero Content-->
-        <!-- Begin Hero Menu -->
-        <div class="hero-foot ">
+        <div class="hero-foot">
           <div class="hero-foot--wrapper">
             <div class="columns">
               <div class="column is-12 hero-menu-desktop has-text-centered">
                 <ul>
-                  <li class="is-active">
-                    <a href="#home">Home</a>
-                  </li>
-                  <li>
-                    <a href="#about-me">The Confections</a>
-                  </li>
-                  <li>
-                    <a href="#fun-facts">Fun Facts</a>
-                  </li>
-                  <li>
-                    <a href="#past-years">Past Years</a>
-                  </li>
-                  <li>
-                    <a href="#contact">Contact</a>
-                  </li>
+                  <li class="is-active"><a href="#home">Home</a></li>
+                  <li><a href="#about-me">The Confections</a></li>
+                  <li><a href="#fun-facts">Fun Facts</a></li>
+                  <li><a href="#past-years">Past Years</a></li>
+                  <li><a href="#contact">Contact</a></li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
-        <!-- End Hero Menu -->
       </section>
-      <!-- End Hero -->
     </div>
-    <!-- End Header -->
-    <!-- Begin Main Content -->
     <div class="main-content">
-      <!-- Begin About Me Section -->
       <div class="section-light about-me" id="about-me">
         <div class="container">
           <div class="column is-12 about-me">
             <h1 class="title has-text-centered section-title">The Confections</h1>
             <h2 class="subtitle has-text-centered">
-              2025 has been a year for the history books, both good and bad. But nothing will stop a holiday baked good&mdash;not even our 17-day trip to Türkiye, Germany, and Austria in early December during the prime cookie baking time period. So alas no cookies this year, but we're sending something else inspired by that trip that is hopefully equally as delicious.
+              In 2026 we had a lot of firsts. Shannon finished her sabbatical and a good part of a new book,
+              while Matt started a new job with all the anxiety and excitement therein. Hazel for her part
+              really embraced new schedules, though her surprise of a chipped tooth leading to dental surgery
+              in October was not the most ideal thing that could have happened (we know we were working too
+              much this year, but really Hazel, there are less expensive ways to get our attention!). To all
+              of our friends new and old, near and far, those who we have seen weekly and those with whom we
+              exchange texts once a month (or send holiday cards with their names misspelled), happy holidays
+              and merry cookies.
             </h2>
             <br />
           </div>
-          <div class="confections-list" id="confections-list">
-            <!-- Recipe cards are generated from the recipe data below to keep the markup consistent. -->
-          </div>
+          <div class="confections-list" id="confections-list"></div>
           <script>
             const confections = [
               {
                 name: "Cardamom Orange Shortbread",
-                description: "Courtesy of Shannon's research, Matt and Shannon have famously spent a bit of time in London &mdash; including this past Summer. Hazel has delivered shortbread before, but never scented or spiced, and we experimented this year attempting to replicate the feel of a shortbread finger that is easily dipped in a cuppa. The taste is right, though the finger is a little stubby....",
+                description:
+                  "Courtesy of Shannon's research, Matt and Shannon have famously spent a bit of time in London &mdash; including this past Summer. Hazel has delivered shortbread before, but never scented or spiced, and we experimented this year attempting to replicate the feel of a shortbread finger that is easily dipped in a cuppa. The taste is right, though the finger is a little stubby....",
                 allergens: ["Gluten", "Eggs", "Dairy"],
+                dietary: [],
                 image: "media/2025/IMG_1294.jpeg",
                 imageAlt: "Cardamom orange shortbread",
-                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
-                isNew: true
+                stamp: ["Recipe debut", "NEW", "IN 2026!"],
+                isNew: true,
               },
               {
                 name: "Hazelnut Crisp Truffle",
-                description: "Back in 2019, Matt took a baking class in Cambridge, Massachusetts. Every Tuesday he would come home with boxes of truffles, croissants, and once a full cake &mdash; but this truffle was (and still is) Shannon's favorite. Each is rolled in feuilletine, which is a French baking ingredient that is essentially sugary crepes cooked until crispy and crumbled.",
+                description:
+                  "Back in 2019, Matt took a baking class in Cambridge, Massachusetts. Every Tuesday he would come home with boxes of truffles, croissants, and once a full cake &mdash; but this truffle was (and still is) Shannon's favorite. Each is rolled in feuilletine, which is a French baking ingredient that is essentially sugary crepes cooked until crispy and crumbled.",
                 allergens: ["Gluten", "Dairy", "Alcohol", "Tree Nuts"],
+                dietary: [],
                 image: "media/2023/hazelnuttruffle.jpg",
                 imageAlt: "Hazelnut crisp truffle",
-                stamp: ["Hazel’s favorite", "2023", "Last delivered"]
+                stamp: ["Hazel's Favorite", "2023", "Last Delivered"],
               },
               {
                 name: "Ginger Molasses Cookie",
-                description: "If you've received boxes from Hazel in the past, you've received five different gingerbreads over the years. This year, we're repeating the ginger molasses cookie from Flour Bakery + Cafe in Boston. We think they may be our favorite hands down! Possibly controversial statement, but a chewy gingerbread is where it's at.",
+                description:
+                  "If you've received boxes from Hazel in the past, you've received five different gingerbreads over the years. This year, we're repeating the ginger molasses cookie from Flour Bakery + Cafe in Boston. We think they may be our favorite hands down! Possibly controversial statement, but a chewy gingerbread is where it's at.",
                 allergens: ["Gluten", "Eggs", "Dairy"],
+                dietary: [],
                 image: "media/2023/gingerbread-flour.jpg",
                 imageAlt: "Ginger molasses cookie",
-                stamp: ["Cookie classic", "2023", "Last delivered"]
+                stamp: ["Hazel's Favorite", "2023", "Last Delivered"],
               },
               {
                 name: "μελομακάρονα (Melomakarona)",
-                description: "Matt is half Greek and his γιαγιά (grandmother) was famously a cookie wizard (though Matt still maintains that the butter does not, in fact, need to be beaten for an hour, as her recipe says, and that the hour is a holdover from the days before electric mixers). Hazel delivered one of her recipes back in the inaugural year in 2020 and a second one in 2024. While I wish we could report this recipe is another one of hers, passed down from the island through the generations, this cookie is distinctly not part of Matt's family's food tradition. However, it's Greek and served at Christmas, so it feels appropriate. Melomakarona, sometimes called finikia, are olive oil–based cookies scented with orange, holiday spices, and a hit of brandy, later dipped in a honey syrup and topped with walnuts. The name is thought to come from <em>makaria</em>, a bread served at funeral meals in ancient Greece.",
-                allergens: ["Gluten", "Alcohol", "Tree Nuts"],
+                description:
+                  "Matt is half Greek and his γιαγιά (grandmother) was famously a cookie wizard (though Matt still maintains that the butter does not, in fact, need to be beaten for an hour, as her recipe says, and that the hour is a holdover from the days before electric mixers). Hazel delivered one of her recipes back in the inaugural year in 2020 and a second one in 2024. While I wish we could report this recipe is another one of hers, passed down from the island through the generations, this cookie is distinctly not part of Matt's family's food tradition. However, it's Greek and served at Christmas, so it feels appropriate. Melomakarona, sometimes called finikia, are olive oil–based cookies scented with orange, holiday spices, and a hit of brandy, later dipped in a honey syrup and topped with walnuts. The name is thought to come from <em>makaria</em>, a bread served at funeral meals in ancient Greece.",
+                allergens: ["Gluten", "Alcohol", "Tree Nuts", "Honey"],
+                dietary: ["Vegan"],
                 image: "media/2023/gingerbread-flour.jpg",
                 imageAlt: "Melomakarona",
-                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
-                isNew: true
+                stamp: ["Recipe debut", "NEW", "IN 2026!"],
+                isNew: true,
               },
               {
                 name: "Date and Almond Wafers",
-                description: "When assembling her cookie assortment, Hazel tries to hit all the notes that Melissa Clark wrote about in her 2020 <em>New York Times</em> article, <a href='https://www.nytimes.com/2020/12/01/dining/holiday-cookie-box.html?unlocked_article_code=1.YlE.1NCD.07uN2JRbVGbz&smid=url-share' target='_blank'>How to Make the Perfect Cookie Box</a>. This cookie fulfills the crunchy note, often filled in the past by some type of biscotti. The recipe is Yotam Ottolenghi and Helen Goh's from <em>Sweet</em>, though Matt substituted dates for the dried sour cherries (and almonds for the pistachios) because, quite honestly, he went a little date happy the last time he was in Qatar and brought back more dates than anyone can eat.",
+                description:
+                  "When assembling her cookie assortment, Hazel tries to hit all the notes that Melissa Clark wrote about in her 2020 <em>New York Times</em> article, <a href='https://www.nytimes.com/2020/12/01/dining/holiday-cookie-box.html?unlocked_article_code=1.YlE.1NCD.07uN2JRbVGbz&smid=url-share' target='_blank'>How to Make the Perfect Cookie Box</a>. This cookie fulfills the crunchy note, often filled in the past by some type of biscotti. The recipe is Yotam Ottolenghi and Helen Goh's from <em>Sweet</em>, though Matt substituted dates for the dried sour cherries (and almonds for the pistachios) because, quite honestly, he went a little date happy the last time he was in Qatar and brought back more dates than anyone can eat.",
                 allergens: ["Gluten", "Dairy", "Tree Nuts"],
+                dietary: [],
                 image: "media/2023/gingerbread-flour.jpg",
-                imageAlt: "date and almond wafer",
-                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
-                isNew: true
+                imageAlt: "Date and almond wafer",
+                stamp: ["Recipe debut", "NEW", "IN 2026!"],
+                isNew: true,
               },
               {
                 name: "Zimtsterne",
-                description: "Last year some of you might remember that Hazel delivered stollen instead of cookies, and that was because we had just gotten back from a trip to Germany, Austria, and Türkiye. This year, we're bringing a little German and Austrian Christkindlmarkt flavor to the box with the traditional Zimtsterne, or cinnamon stars. These were at every Christmas market and bakery we visited last year, and for good reason. Made of a ground almond base and topped with meringue, they encapsulate a holiday cookie.",
+                description:
+                  "Last year some of you might remember that Hazel delivered stollen instead of cookies, and that was because we had just gotten back from a trip to Germany, Austria, and Türkiye. This year, we're bringing a little German and Austrian Christkindlmarkt flavor to the box with the traditional Zimtsterne, or cinnamon stars. These were at every Christmas market and bakery we visited last year, and for good reason. Made of a ground almond base and topped with meringue, they encapsulate a holiday cookie.",
                 allergens: ["Eggs", "Tree Nuts"],
+                dietary: [],
                 image: "media/2023/gingerbread-flour.jpg",
-                imageAlt: "cinnamon star cookie",
-                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
-                isNew: true
+                imageAlt: "Cinnamon star cookie",
+                stamp: ["Recipe debut", "NEW", "IN 2026!"],
+                isNew: true,
               },
               {
                 name: "Blackcurrant Linzer Cookies",
-                description: "In all honesty, there's no good story for these. As you already know, last year at this time we were in Germany and Austria, and yes, this is a traditional Austrian recipe: the cookies are a sandwich version of the Linzer torte, named for the city of Linz, and in German they're called <em>Linzer Augen</em>, or &ldquo;Linzer eyes,&rdquo; for the jam peeking through the cutout. No, we did not have any there. And then blackcurrant jam is very British (which has a <a href='https://www.currantc.com/blogs/currant-blogs/the-surprising-history-of-black-currants-in-america-and-why-they-re-trending-in-wellness-circles-now?srsltid=AY6E960pRfTD5Qq1Q5S0PE5ehDWVu982LaGJT6ujU1lZg4CoGQOj7WqX' target='_blank'>fascinating history in the United States</a> involving a federal ban in the early 1900s that has led to 100+ years of country-wide unfamiliarity with them; the federal ban was lifted in 1966, but New York didn't lift its state ban until 2003). So, just enjoy the cookies?",
+                description:
+                  "In all honesty, there's no good story for these. As you already know, last year at this time we were in Germany and Austria, and yes, this is a traditional Austrian recipe: the cookies are a sandwich version of the Linzer torte, named for the city of Linz, and in German they're called <em>Linzer Augen</em>, or &ldquo;Linzer eyes,&rdquo; for the jam peeking through the cutout. No, we did not have any there. And then blackcurrant jam is very British (which has a <a href='https://www.currantc.com/blogs/currant-blogs/the-surprising-history-of-black-currants-in-america-and-why-they-re-trending-in-wellness-circles-now?srsltid=AY6E960pRfTD5Qq1Q5S0PE5ehDWVu982LaGJT6ujU1lZg4CoGQOj7WqX' target='_blank'>fascinating history in the United States</a> involving a federal ban in the early 1900s that has led to 100+ years of country-wide unfamiliarity with them; the federal ban was lifted in 1966, but New York didn't lift its state ban until 2003). So, just enjoy the cookies?",
                 allergens: ["Gluten", "Dairy", "Eggs"],
+                dietary: [],
                 image: "media/2023/gingerbread-flour.jpg",
-                imageAlt: "blackcurrant linzer cookie",
-                stamp: ["✦ Recipe debut", "NEW", "IN 2026!"],
-                isNew: true
-              }
+                imageAlt: "Blackcurrant Linzer cookie",
+                stamp: ["Recipe debut", "NEW", "IN 2026!"],
+                isNew: true,
+              },
             ];
-
-            document.getElementById("confections-list").innerHTML = confections.map((item, index) => `
-              <article class="confection-card">
-                <div class="confection-copy" data-aos="fade-right">
-                  <h3 class="confection-title">${item.name}</h3>
-                  ${item.description ? `<p class="confection-description">${item.description}</p>` : ""}
-                  <div class="is-divider"></div>
-                  <div class="confection-allergens" aria-label="Allergens">
-                    ${item.allergens.map(tag => `<span class="button is-small is-static">${tag}</span>`).join("")}
-                  </div>
-                </div>
-                <div class="confection-image-column" data-aos="fade-left">
-                  <div class="confection-photo">
-                    <div class="history-stamp ${item.isNew ? "is-new" : ""}">
-                      <span class="stamp-caption">${item.stamp[0]}</span>
-                      <span class="stamp-year">${item.stamp[1]}</span>
-                      <span class="stamp-caption">${item.stamp[2]}</span>
+            document.getElementById("confections-list").innerHTML = confections
+              .map(
+                (item) => `
+                  <article class="confection-card">
+                    <div class="confection-copy" data-aos="fade-right">
+                      <h3 class="confection-title">${item.name}</h3>
+                      ${item.description ? `<p class="confection-description">${item.description}</p>` : ""}
+                      <div class="is-divider"></div>
+                      <div class="confection-tags" aria-label="Contains and dietary labels">
+                        ${item.allergens.map((tag) => `<span class="tag contains-tag">Contains ${tag}</span>`).join("")}
+                        ${item.dietary.map((tag) => `<span class="tag diet-tag">${tag}</span>`).join("")}
+                      </div>
                     </div>
-                    <img class="is-rounded" src="${item.image}" alt="${item.imageAlt}" loading="lazy" />
-                  </div>
-                </div>
-              </article>
-            `).join("");
+                    <div class="confection-image-column" data-aos="fade-left">
+                      <div class="confection-photo">
+                        <div class="history-stamp ${item.isNew ? "is-new" : ""}">
+                          <div class="stamp-inner">
+                            <span class="stamp-brand">${item.stamp[0]}</span>
+                            ${item.isNew
+                              ? `<span class="stamp-year">${item.stamp[1]}</span>
+                                 <span class="stamp-status">${item.stamp[2]}</span>`
+                              : `<span class="stamp-status">${item.stamp[2]}</span>
+                                 <span class="stamp-year">${item.stamp[1]}</span>`}
+                            <i class="stamp-paw" aria-hidden="true"></i>
+                          </div>
+                        </div>
+                        <img src="${item.image}" alt="${item.imageAlt}" loading="lazy" />
+                      </div>
+                    </div>
+                  </article>`,
+              )
+              .join("");
+
+            // Use the same script font as the "Hazel's Confections" header for the stamp labels
+            const headerTitle = document.querySelector("#header-text .title");
+            if (headerTitle) {
+              document.documentElement.style.setProperty("--header-font", getComputedStyle(headerTitle).fontFamily);
+            }
           </script>
         </div>
       </div>
-      <!-- End About Me Content -->
-      <!-- Begin Services Content -->
       <div class="section-color services" id="fun-facts">
         <div class="container">
           <div class="columns is-multiline">
@@ -318,7 +395,7 @@
             </div>
             <div class="columns is-12">
               <div class="column is-2"></div>
-              <div class="column is-4 left-image " data-aos="fade-right">
+              <div class="column is-4 left-image" data-aos="fade-right">
                 <img class="is-rounded" src="media/IMG_0878.jpg" alt="" />
               </div>
               <div class="columns is-multiline is-vcentered">
@@ -326,48 +403,51 @@
                 <div class="column is-6 has-text-centered" data-aos="fade-in" data-aos-easing="linear">
                   <i class="fad fa-cow fa-3x"></i>
                   <hr />
-                  <h2> This placeholder is usually reserved for a statistic on pounds of butter or number of eggs. Shannon suggested that I include how many raisins we used. Still counting... </h2>
+                  <h2>
+                    This placeholder is usually reserved for a statistic on pounds of butter or number of
+                    eggs. Shannon suggested that I include how many raisins we used. Still counting...
+                  </h2>
                 </div>
                 <div class="column is-3"></div>
                 <div class="column is-3"></div>
                 <div class="column is-6 has-text-centered" data-aos="fade-in" data-aos-easing="linear">
                   <i class="fas fa-lights-holiday fa-3x"></i>
                   <hr />
-                  <h2> This photo required lots of cheese and resulted in a <em> very </em> disgruntled Hazel. </h2>
+                  <h2>
+                    This photo required lots of cheese and resulted in a
+                    <em>very</em>
+                    disgruntled Hazel.
+                  </h2>
                 </div>
                 <div class="column is-3"></div>
               </div>
             </div>
           </div>
-          <div class="columns is-12">
-            <div class="column is-12"></div>
-          </div>
+          <div class="columns is-12"><div class="column is-12"></div></div>
           <div class="columns is-12">
             <div class="column is-2"></div>
-            <div class="column is-4 left-image " data-aos="fade-right">
+            <div class="column is-4 left-image" data-aos="fade-right">
               <img class="is-rounded" src="media/1055_001.jpg" alt="" />
             </div>
             <div class="columns is-multiline is-vcentered">
               <div class="column is-3"></div>
               <div class="column is-6 has-text-centered" data-aos="fade-in" data-aos-easing="linear">
-                <i class="fas fa-hashtag fa-3x"></i>
+                <span class="paw-icon" aria-hidden="true"></span>
                 <hr />
-                <h2> We have no new photos of Hazel in a costume. She put her paw down. </h2>
+                <h2>We have no new photos of Hazel in a costume. She put her paw down.</h2>
               </div>
               <div class="column is-3"></div>
               <div class="column is-3"></div>
               <div class="column is-6 has-text-centered" data-aos="fade-in" data-aos-easing="linear">
                 <i class="fas fa-stocking fa-3x"></i>
                 <hr />
-                <h2> From Santa and his best elf, Happy Holidays! </h2>
+                <h2>From Santa and his best elf, Happy Holidays!</h2>
               </div>
               <div class="column is-3"></div>
             </div>
           </div>
         </div>
       </div>
-      <!-- End Services Content -->
-      <!-- Begin Work Content -->
       <div class="section-dark my-work" id="past-years">
         <div class="container">
           <div class="columns is-multiline" data-aos="fade-in" data-aos-easing="linear">
@@ -375,98 +455,121 @@
               <h1 class="title has-text-centered section-title">The Ghost of Cookies Past</h1>
             </div>
             <div class="column is-3">
-              <a href=guide2020.html>
-                <figure class="image is-5by3 work-item" style="background-image: url('media/2020_link.jpg');"></figure>
+              <a href="guide2020.html">
+                <figure
+                  class="image is-5by3 work-item"
+                  style="background-image: url('media/2020_link.jpg')"
+                ></figure>
               </a>
             </div>
             <div class="column is-3">
-              <a href=guide2021.html>
-                <figure class="image is-5by3 work-item" style="background-image: url('media/2021_link.jpg');"></figure>
+              <a href="guide2021.html">
+                <figure
+                  class="image is-5by3 work-item"
+                  style="background-image: url('media/2021_link.jpg')"
+                ></figure>
               </a>
             </div>
             <div class="column is-3">
-              <a href=guide2022.html>
-                <figure class="image is-5by3 work-item" style="background-image: url('media/2022_link.jpg');"></figure>
+              <a href="guide2022.html">
+                <figure
+                  class="image is-5by3 work-item"
+                  style="background-image: url('media/2022_link.jpg')"
+                ></figure>
               </a>
             </div>
-
             <div class="column is-3">
-              <a href=guide2023.html>
-                <figure class="image is-5by3 work-item" style="background-image: url('media/2023_link.jpg');"></figure>
+              <a href="guide2023.html">
+                <figure
+                  class="image is-5by3 work-item"
+                  style="background-image: url('media/2023_link.jpg')"
+                ></figure>
               </a>
             </div>
-
             <div class="column is-3">
-              <a href=guide2024.html>
-                <figure class="image is-5by3 work-item" style="background-image: url('media/2024_link.jpg');"></figure>
+              <a href="guide2024.html">
+                <figure
+                  class="image is-5by3 work-item"
+                  style="background-image: url('media/2024_link.jpg')"
+                ></figure>
               </a>
             </div>
-
-          </div>
-        </div>
-        <!-- End Work Content -->
-        <!-- Begin Contact Content -->
-        <div class="section-light contact" id="contact">
-          <div class="container">
-            <div class="columns is-multiline" data-aos="fade-in-up" data-aos-easing="linear">
-              <div class="column is-12 about-me">
-                <h1 class="title has-text-centered section-title"> Get in touch! </h1>
-              </div>
-              <div class="column is-8 is-offset-2">
-                <form action="https://formspree.io/f/mrgdnyyo" method="POST">
-                  <div class="field">
-                    <label class="label">Name</label>
-                    <div class="control has-icons-left">
-                      <input class="input" type="text" placeholder="Santa" name="Name" />
-                      <span class="icon is-small is-left">
-                        <i class="fas fa-user"></i>
-                      </span>
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label class="label">Email</label>
-                    <div class="control has-icons-left">
-                      <input class="input" type="email" placeholder="drycleaning@santasworkshop.org" name="Email" />
-                      <span class="icon is-small is-left">
-                        <i class="fas fa-envelope"></i>
-                      </span>
-                    </div>
-                  </div>
-                  <div class="field">
-                    <label class="label">Message</label>
-                    <div class="control">
-                      <textarea class="textarea" placeholder="I really need that red suit back ASAP - how long does it take to get a hot chocolate stain out of velvet?!" name="Message"></textarea>
-                    </div>
-                  </div>
-                  <div class="field">
-                    <div class="control ">
-                      <button class="button submit-button"> Submit&nbsp;&nbsp; <i class="fas fa-paper-plane"></i>
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </div>
+            <div class="column is-3">
+              <a href="guide2025.html">
+                <figure
+                  class="image is-5by3 work-item"
+                  style="background-image: url('media/2025_link.jpg')"
+                ></figure>
+              </a>
             </div>
           </div>
         </div>
-        <!-- End Contact Content -->
       </div>
-      <!-- End Main Content -->
-      <!-- Begin Footer -->
+      <div class="section-light contact" id="contact">
+        <div class="container">
+          <div class="columns is-multiline" data-aos="fade-in-up" data-aos-easing="linear">
+            <div class="column is-12 about-me">
+              <h1 class="title has-text-centered section-title">Get in touch!</h1>
+            </div>
+            <div class="column is-8 is-offset-2">
+              <form action="https://formspree.io/f/mrgdnyyo" method="POST">
+                <div class="field">
+                  <label class="label">Name</label>
+                  <div class="control has-icons-left">
+                    <input class="input" type="text" placeholder="Santa" name="Name" />
+                    <span class="icon is-small is-left"><i class="fas fa-user"></i></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label">Email</label>
+                  <div class="control has-icons-left">
+                    <input
+                      class="input"
+                      type="email"
+                      placeholder="drycleaning@santasworkshop.org"
+                      name="Email"
+                    />
+                    <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label">Message</label>
+                  <div class="control">
+                    <textarea
+                      class="textarea"
+                      placeholder="I really need that red suit back ASAP - how long does it take to get a hot chocolate stain out of velvet?!"
+                      name="Message"
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="control">
+                    <button class="button submit-button">
+                      Submit&nbsp;&nbsp;
+                      <i class="fas fa-paper-plane"></i>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="footer">
-        <p class="white"> &copy; 2020-2026 Hazel Boyas-Draucker. Based on <a href="http://opensource.org/licenses/mit-license.php">MIT</a>-licensed source code by <a href="http://jgthms.com">Jeremy Thomas</a>. </p>
+        <p class="white">
+          &copy; 2020-2026 Hazel Boyas-Draucker. Based on <a href="http://opensource.org/licenses/mit-license.php">MIT</a>-licensed
+          source code by <a href="http://jgthms.com">Jeremy Thomas</a>.
+          <span class="paw-sign" role="img" aria-label="Hazel's pawprint"></span>
+        </p>
       </div>
-      <!-- End Footer -->
-      <!-- Scripts -->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-      <script src="js/showcase.js"></script>
-      <link href="https://cdn.jsdelivr.net/gh/michalsnik/aos@2.1.1/dist/aos.css" rel="stylesheet">
-      <script src="https://cdn.jsdelivr.net/gh/michalsnik/aos@2.1.1/dist/aos.js"></script>
-      <script>
-        AOS.init({
-          easing: "ease-out",
-          duration: 800,
-        });
-      </script>
+    </div>
+    <!-- end main-content -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="js/showcase.js"></script>
+    <link href="https://cdn.jsdelivr.net/gh/michalsnik/aos@2.1.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/gh/michalsnik/aos@2.1.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ easing: "ease-out", duration: 800 });
+    </script>
   </body>
 </html>
